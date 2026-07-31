@@ -6,7 +6,7 @@ Version: **v2.3b** · License: **MIT**
 
 ## ⚠️ Read this first — project status
 
-SeedTapper was built for **my personal use**. It works — it's the tool I use for my own seed plates — but you should treat it accordingly:
+SeedTapper was built for **my personal use**. It works — it's the tool I use — but you should treat it accordingly:
 
 - **Not verified.** No third-party review, no formal test suite, and **no security audit** has ever been performed on this code.
 - **Rough around the edges.** This is personal dev code: there are bugs, unpolished corners, and leftover comments from development that may be outdated or plain misleading. Trust the code, not the comments.
