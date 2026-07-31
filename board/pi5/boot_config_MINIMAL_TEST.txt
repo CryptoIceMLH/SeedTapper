@@ -1,0 +1,4 @@
+# MINIMAL TEST - Pi 5
+arm_64bit=1
+kernel=kernel_2712.img
+dtoverlay=disable-wifi

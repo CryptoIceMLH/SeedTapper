@@ -1,0 +1,15 @@
+# /etc/inittab for BusyBox init
+# Format: id:runlevels:action:process
+
+# Startup - run rcS script
+::sysinit:/etc/init.d/rcS
+
+# Respawn getty on tty1 (HDMI console)
+tty1::respawn:/sbin/getty -L tty1 115200 vt100
+
+# Respawn getty on serial console
+ttyAMA0::respawn:/sbin/getty -L ttyAMA0 115200 vt100
+
+# Shutdown
+::shutdown:/bin/umount -a -r
+::shutdown:/sbin/swapoff -a

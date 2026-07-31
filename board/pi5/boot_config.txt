@@ -1,0 +1,38 @@
+# SeedTapper Pi 5 Boot Configuration
+# Raspberry Pi Touch Display 2 (5-inch, 720x1280)
+
+# Pi 5 specific settings
+arm_64bit=1
+kernel=kernel_2712.img
+
+# GPU memory allocation (increased for DSI display)
+gpu_mem=128
+
+# Enable Camera Module 2 (IMX219) on CAM0 port
+# Auto-detect disabled for manual configuration
+camera_auto_detect=0
+dtoverlay=imx219,cam0
+
+# Touch Display 2 (5-inch) - DSI interface
+# vc4-kms-v3d MUST be loaded first for DSI displays to work
+# Display is portrait (720x1280), app rotates content for landscape viewing
+# Touch rotation: swapxy to rotate touch 90° to match landscape display
+dtoverlay=vc4-kms-v3d
+dtoverlay=vc4-kms-dsi-ili9881-5inch,swapxy,invx
+
+# Touch is integrated via DSI - no separate overlay needed
+# Touch events will appear as /dev/input/eventX (auto-detected)
+
+# HDMI settings (for debugging/development)
+hdmi_force_hotplug=1
+max_usb_current=1
+
+# Console output for debugging
+enable_uart=1
+dtparam=audio=off
+dtparam=i2c_arm=on
+dtparam=i2c_vc=on
+
+# Disable WiFi and Bluetooth for security (air-gapped)
+dtoverlay=disable-wifi
+dtoverlay=disable-bt

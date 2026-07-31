@@ -1,0 +1,37 @@
+#!/bin/sh
+# SeedTapper v2.2 - Production init script
+
+case "$1" in
+  start)
+    sleep 2
+
+    # Build ldconfig cache for PyUSB/libusb
+    ldconfig 2>/dev/null || true
+    export LD_LIBRARY_PATH=/usr/lib
+
+    # libcamera paths
+    export LIBCAMERA_IPA_MODULE_PATH=/usr/lib/libcamera
+    export LIBCAMERA_IPA_CONFIG_PATH=/usr/share/libcamera/ipa
+
+    # Hide console
+    echo 0 > /sys/class/graphics/fbcon/cursor_blink 2>/dev/null || true
+    echo 0 > /sys/class/vtconsole/vtcon1/bind 2>/dev/null || true
+
+    # Start app — no logging, output to /dev/null
+    cd /opt/seedtapper_pil
+    /usr/bin/python3 /opt/seedtapper_pil/main.py > /dev/null 2>&1 &
+    ;;
+  stop)
+    killall python3
+    ;;
+  restart)
+    $0 stop
+    sleep 1
+    $0 start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
+esac
+exit 0

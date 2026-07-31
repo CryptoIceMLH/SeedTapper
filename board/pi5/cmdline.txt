@@ -1,0 +1,1 @@
+console=tty1 console=ttyAMA0,115200 consoleblank=0 vt.global_cursor_default=0 video=DSI-1:720x1280@60,rotate=90 fbcon=rotate:1 rw init=/sbin/init

@@ -1,0 +1,9 @@
+config BR2_PACKAGE_PYTHON_EMBIT
+	bool "python-embit"
+	depends on BR2_PACKAGE_PYTHON3
+	help
+	  embit - A minimal bitcoin library for Python3 with a focus
+	  on embedded systems. Provides BIP39, BIP32, secp256k1 and
+	  other Bitcoin primitives. Same library used by SeedSigner.
+
+	  https://pypi.org/project/embit/

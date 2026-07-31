@@ -1,0 +1,22 @@
+#!/bin/sh
+# rcS - Run init scripts in /etc/init.d/S##*
+
+# Mount pseudo filesystems
+/bin/mount -t proc proc /proc
+/bin/mount -t sysfs sysfs /sys
+/bin/mount -t devtmpfs devtmpfs /dev
+
+# Run init scripts
+for i in /etc/init.d/S??* ; do
+    [ -x "$i" ] || continue
+    case "$i" in
+        *.sh)
+            # Source shell scripts
+            . "$i"
+            ;;
+        *)
+            # Execute others
+            "$i" start
+            ;;
+    esac
+done

@@ -1,0 +1,19 @@
+--- a/setup.py
++++ b/setup.py
+@@ -363,6 +363,16 @@ def pkgconfig(*packages, **kw):
+         flag_map['-I'] = 'include_dirs'
+         flag_map['-L'] = 'library_dirs'
+         flag_map['-l'] = 'libraries'
++
++        # Strip host contamination paths for cross-compilation
++        invalid_paths = ['/usr/local/', '/usr/include', '/usr/lib']
++        for key in ['include_dirs', 'library_dirs']:
++            if key in flag_map_res:
++                flag_map_res[key] = [
++                    path for path in flag_map_res[key]
++                    if not any(path.startswith(invalid) for invalid in invalid_paths)
++                ]
++
+         for token in tokens:
+             if token[:2] in flag_map:
+                 key = flag_map[token[:2]]

@@ -1,0 +1,4 @@
+source "$BR2_EXTERNAL_SEEDTAPPER_PATH/package/libpisp/Config.in"
+source "$BR2_EXTERNAL_SEEDTAPPER_PATH/package/python-embit/Config.in"
+source "$BR2_EXTERNAL_SEEDTAPPER_PATH/package/python-galvoplotter/Config.in"
+source "$BR2_EXTERNAL_SEEDTAPPER_PATH/package/python-kivy/Config.in"

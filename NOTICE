@@ -1,0 +1,40 @@
+SeedTapper OS - Third-Party Notices
+===================================
+
+SeedTapper OS is MIT licensed (see LICENSE). It builds on the following
+specifications, data, and libraries:
+
+Specifications
+--------------
+- SeedQR / CompactSeedQR format: specified by the SeedSigner project (MIT).
+  https://github.com/SeedSigner/seedsigner/blob/dev/docs/seed_qr/README.md
+- Uniform Resources (UR), BCR-2020-005, and Bytewords, BCR-2020-012:
+  specified by Blockchain Commons. The ur/ package in this repository is an
+  independent minimal decoder implementation of these specifications.
+  https://github.com/BlockchainCommons/Research
+
+Data
+----
+- rootfs-overlay/opt/seedtapper_pil/data/english.txt is the canonical
+  BIP-39 English wordlist from the bitcoin/bips repository (BIP-0039).
+  https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt
+
+Runtime dependencies (fetched at build time, not vendored)
+----------------------------------------------------------
+- embit - MIT - https://github.com/diybitcoinhardware/embit
+- galvoplotter - MIT - https://github.com/meerk40t/galvoplotter
+- zbar - LGPL-2.1 - loaded dynamically via ctypes
+- Pillow - MIT-CMU/HPND
+- python-qrcode - BSD
+- python-evdev - BSD
+- pyusb - BSD
+- libcamera / rpicam-apps - LGPL-2.1+ / BSD-2-Clause (Raspberry Pi forks)
+- libpisp - BSD-2-Clause
+
+OS image distribution note
+--------------------------
+A flashed SeedTapper OS image redistributes the Linux kernel (GPL-2.0),
+BusyBox (GPL-2.0), glibc (LGPL-2.1), libzbar (LGPL-2.1) and other
+Buildroot-built components. If you distribute images, you must comply with
+those licenses' source-availability requirements. Buildroot's
+"make legal-info" produces the full license manifest and source bundle.

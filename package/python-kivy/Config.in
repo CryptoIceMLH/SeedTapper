@@ -1,0 +1,24 @@
+config BR2_PACKAGE_PYTHON_KIVY
+	bool "python-kivy"
+	depends on BR2_PACKAGE_PYTHON3
+	depends on BR2_PACKAGE_HAS_LIBGL || BR2_PACKAGE_HAS_LIBGLES || BR2_PACKAGE_HAS_LIBEGL_WAYLAND || BR2_PACKAGE_HAS_LIBEGL_GBM
+	depends on BR2_PACKAGE_SDL2
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_USE_WCHAR
+	select BR2_PACKAGE_HOST_PYTHON_CYTHON
+	select BR2_PACKAGE_PYTHON_PILLOW
+	select BR2_PACKAGE_SDL2_KMSDRM
+	select BR2_PACKAGE_LIBDRM
+	help
+	  Kivy - Open source Python framework for developing multitouch
+	  applications. Configured for framebuffer rendering via SDL2
+	  KMS/DRM backend for Raspberry Pi 5 with Touch Display 2.
+
+	  https://kivy.org/
+
+comment "python-kivy needs Python3, OpenGL/ES, SDL2, threads, and wchar"
+	depends on !BR2_PACKAGE_PYTHON3 || \
+		!(BR2_PACKAGE_HAS_LIBGL || BR2_PACKAGE_HAS_LIBGLES || BR2_PACKAGE_HAS_LIBEGL_WAYLAND || BR2_PACKAGE_HAS_LIBEGL_GBM) || \
+		!BR2_PACKAGE_SDL2 || \
+		!BR2_TOOLCHAIN_HAS_THREADS || \
+		!BR2_USE_WCHAR

@@ -1,0 +1,67 @@
+# SeedTapper OS Build Artifacts and Temporary Files
+
+# Buildroot generated files (these are created during build on server)
+output/
+dl/
+.config
+.config.old
+*.o
+*.a
+*.so
+*.so.*
+
+# Build logs
+*.log
+build.log
+build_*.log
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# IDE and editor files
+.vscode/
+.idea/
+*.sublime-*
+.project
+.pydevproject
+.settings/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Documentation builds
+docs/_build/
+docs/.doctrees/
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Keep important documentation and configs
+!README.md
+!LICENSE
+!.gitignore

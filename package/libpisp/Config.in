@@ -1,0 +1,20 @@
+config BR2_PACKAGE_LIBPISP
+	bool "libpisp"
+	depends on BR2_aarch64
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on !BR2_STATIC_LIBS
+	select BR2_PACKAGE_BOOST
+	select BR2_PACKAGE_JSON_FOR_MODERN_CPP
+	help
+	  libpisp is a helper library to generate run-time configuration
+	  for the Raspberry Pi ISP (PiSP) consisting of the Frontend and
+	  Backend hardware components.
+
+	  Required for Raspberry Pi 5 camera support with libcamera.
+
+	  https://github.com/raspberrypi/libpisp
+
+comment "libpisp needs a toolchain w/ C++, threads, dynamic library"
+	depends on BR2_aarch64
+	depends on !BR2_INSTALL_LIBSTDCPP || !BR2_TOOLCHAIN_HAS_THREADS || BR2_STATIC_LIBS
